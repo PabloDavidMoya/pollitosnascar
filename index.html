@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Avícola Nascar | Venta en Local • Mayorista y Minorista</title>
+  <meta name="description" content="Avícola Nascar: pollo, pechugas, pata-muslo y congelados. Comprá mayorista o minorista y retirás por el local. WhatsApp para pedidos." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root{
+      --bone:#f7f1e3;            /* blanco hueso */
+      --bone2:#fff7e9;
+      --text:#1c130a;
+      --muted:#3b2a18;
+      --orange:#ff7a18;
+      --orange2:#ff9a3c;
+      --yellow:#ffd84d;
+      --yellow2:#fff06a;
+      --dark:#120b06;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.18);
+      --shadow2: 0 10px 32px rgba(0,0,0,.12);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1180px;
+
+      --ring: 0 0 0 1px rgba(255,122,24,.25), 0 0 40px rgba(255,216,77,.20);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 420px at 10% 0%, rgba(255,216,77,.35), transparent 60%),
+        radial-gradient(900px 460px at 90% 10%, rgba(255,122,24,.25), transparent 60%),
+        linear-gradient(180deg, var(--bone2) 0%, var(--bone) 55%, #fff 100%);
+      overflow-x:hidden;
+    }
+
+    /* subtle grain */
+    body:before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="220" height="220" filter="url(%23n)" opacity="0.22"/></svg>');
+      mix-blend-mode:multiply;
+      opacity:.10;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{position:relative; z-index:1}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(247,241,227,.75);
+      border-bottom: 1px solid rgba(255,122,24,.18);
+    }
+    .nav-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .brand img{
+      height:40px; width:auto;
+      border-radius:14px;
+      box-shadow: var(--shadow2);
+    }
+    .brand small{
+      display:block;
+      font-weight:800;
+      color: rgba(28,19,10,.68);
+      letter-spacing:.1px;
+      margin-top:2px;
+      font-size:12px;
+    }
+
+    .nav-links{
+      display:flex; gap:8px; align-items:center;
+      font-size:13.5px;
+      color: rgba(28,19,10,.78);
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-links a{
+      padding:10px 10px;
+      border-radius:14px;
+      transition: transform .15s ease, background .18s ease, box-shadow .18s ease;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+    .nav-links a:hover{
+      background: rgba(255,122,24,.08);
+      border-color: rgba(255,122,24,.18);
+      transform: translateY(-1px);
+      box-shadow: var(--ring);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 12px;
+      border-radius:14px;
+      font-weight:900;
+      font-size:13px;
+      border:1px solid rgba(18,11,6,.10);
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow2); }
+    .btn-primary{
+      border:1px solid rgba(255,122,24,.35);
+      background: linear-gradient(135deg, rgba(255,216,77,.98), rgba(255,122,24,.92));
+      box-shadow: 0 18px 45px rgba(255,122,24,.18);
+    }
+    .btn-primary:hover{
+      background: linear-gradient(135deg, rgba(255,216,77,1), rgba(255,122,24,1));
+    }
+
+    /* HERO */
+    header.hero{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:48px 16px 22px;
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:18px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,122,24,.22);
+      background: rgba(255,122,24,.06);
+      width:fit-content;
+      box-shadow: var(--ring);
+      font-size:13px;
+      font-weight:900;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,216,77,1) 40%, rgba(255,122,24,1) 100%);
+      box-shadow: 0 0 18px rgba(255,122,24,.35);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height:1.05;
+      letter-spacing:-.7px;
+      color: var(--dark);
+    }
+    .grad{
+      background: linear-gradient(90deg, rgba(255,122,24,1), rgba(255,216,77,1), rgba(255,122,24,1));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      margin:0 0 16px;
+      color: rgba(28,19,10,.78);
+      font-size: 16.2px;
+      line-height:1.65;
+      max-width: 66ch;
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+    .pill{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(18,11,6,.10);
+      background: rgba(255,255,255,.55);
+      font-size:12.7px;
+      font-weight:800;
+      color: rgba(28,19,10,.75);
+    }
+
+    /* HERO VISUAL CARD */
+    .hero-card{
+      border-radius: var(--radius2);
+      background:
+        radial-gradient(600px 260px at 20% 10%, rgba(255,216,77,.35), transparent 62%),
+        radial-gradient(600px 280px at 90% 10%, rgba(255,122,24,.22), transparent 62%),
+        rgba(255,255,255,.55);
+      border: 1px solid rgba(18,11,6,.10);
+      box-shadow: var(--shadow);
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+      min-height: 320px;
+    }
+    .hero-card:after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: conic-gradient(from 180deg,
+        rgba(255,122,24,.0),
+        rgba(255,122,24,.25),
+        rgba(255,216,77,.35),
+        rgba(255,122,24,.18),
+        rgba(255,122,24,.0)
+      );
+      opacity:.35;
+      filter: blur(14px);
+      z-index:0;
+    }
+    .hero-card > *{position:relative; z-index:1}
+
+    .mosaic{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:10px;
+      height:100%;
+    }
+    .mosaic .big{
+      border-radius: 22px;
+      overflow:hidden;
+      border:1px solid rgba(18,11,6,.10);
+      box-shadow: var(--shadow2);
+      background:#fff;
+      position:relative;
+      min-height: 292px;
+    }
+    .mosaic .big img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.06) contrast(1.02);
+      transform: scale(1.02);
+    }
+    .mosaic .small{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap:10px;
+    }
+    .tile{
+      border-radius: 22px;
+      overflow:hidden;
+      border:1px solid rgba(18,11,6,.10);
+      box-shadow: var(--shadow2);
+      background:#fff;
+      position:relative;
+    }
+    .tile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .tile .label{
+      position:absolute; left:10px; bottom:10px;
+      padding:8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border:1px solid rgba(18,11,6,.10);
+      font-weight:900;
+      font-size:12px;
+      box-shadow: var(--shadow2);
+    }
+
+    /* SECTIONS */
+    section{
+      max-width:var(--max);
+      margin:0 auto;
+      padding: 26px 16px;
+    }
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:28px;
+      letter-spacing:-.3px;
+      color: var(--dark);
+    }
+    .section-title p{
+      margin:0;
+      color: rgba(28,19,10,.74);
+      max-width:70ch;
+      line-height:1.55;
+      font-size:14.5px;
+    }
+
+    .grid{display:grid; gap:12px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(18,11,6,.10);
+      background: rgba(255,255,255,.55);
+      box-shadow: var(--shadow2);
+      padding:16px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,122,24,.25);
+      box-shadow: var(--shadow);
+    }
+    .icon{
+      width:44px; height:44px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(255,216,77,.95), rgba(255,122,24,.85));
+      border:1px solid rgba(255,122,24,.25);
+      display:grid; place-items:center;
+      margin-bottom:10px;
+      box-shadow: 0 14px 34px rgba(255,122,24,.18);
+      font-size:18px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px; color: var(--dark)}
+    .card p{margin:0; color: rgba(28,19,10,.72); line-height:1.55; font-size:13.9px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:12px;
+    }
+    .gallery .left{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 220px;
+      gap:12px;
+    }
+    .gallery .right{
+      display:grid;
+      grid-template-rows: 240px 240px;
+      gap:12px;
+    }
+    .imgcard{
+      border-radius: 26px;
+      overflow:hidden;
+      border:1px solid rgba(18,11,6,.10);
+      box-shadow: var(--shadow2);
+      position:relative;
+      background:#fff;
+    }
+    .imgcard img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .imgcard .cap{
+      position:absolute; left:12px; bottom:12px;
+      padding:9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border:1px solid rgba(18,11,6,.10);
+      font-weight:900;
+      font-size:12px;
+      box-shadow: var(--shadow2);
+    }
+
+    /* Budget Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(18,11,6,.55);
+      z-index:90;
+      padding:16px;
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(980px, 100%);
+      max-height: min(86vh, 860px);
+      overflow:auto;
+      border-radius: 26px;
+      background: var(--bone2);
+      border:1px solid rgba(255,122,24,.25);
+      box-shadow: 0 28px 90px rgba(0,0,0,.35);
+      position:relative;
+      padding:18px;
+    }
+    .modal-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid rgba(18,11,6,.10);
+      padding-bottom:12px;
+      margin-bottom:12px;
+    }
+    .modal-top h2{margin:0; color:var(--dark); font-size:22px}
+    .close{
+      border:1px solid rgba(18,11,6,.12);
+      background:#fff;
+      border-radius: 14px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+    }
+    .close:hover{transform: translateY(-1px)}
+    .kbox{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .kbox .box{
+      border-radius: 22px;
+      border:1px solid rgba(18,11,6,.10);
+      background: rgba(255,255,255,.65);
+      padding:14px;
+      box-shadow: var(--shadow2);
+    }
+    .box h4{margin:0 0 8px; color:var(--dark)}
+    .box ul{margin:0; padding-left:18px; color:rgba(28,19,10,.78); line-height:1.6; font-size:13.8px}
+    .box p{margin:0; color:rgba(28,19,10,.78); line-height:1.6; font-size:13.8px}
+
+    .highlight{
+      border:1px solid rgba(255,122,24,.25);
+      background: linear-gradient(135deg, rgba(255,216,77,.60), rgba(255,122,24,.18));
+      box-shadow: var(--ring);
+    }
+    .money{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .money .chip{
+      padding:9px 12px;
+      border-radius:999px;
+      font-weight:900;
+      background:#fff;
+      border:1px solid rgba(18,11,6,.12);
+      box-shadow: var(--shadow2);
+      font-size:12.8px;
+    }
+
+    footer{
+      margin-top: 18px;
+      border-top:1px solid rgba(18,11,6,.10);
+      background: rgba(255,255,255,.45);
+      padding:22px 16px 44px;
+    }
+.footer-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.footer-logo{
+  height:54px;
+  width:auto;
+  border-radius:12px;
+  box-shadow:0 10px 24px rgba(0,0,0,.12);
+}
+
+    footer .inner{
+      max-width:var(--max);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color: rgba(28,19,10,.72);
+      font-size:13px;
+      font-weight:800;
+    }
+
+    /* Center GIF overlay (pollo.gif) */
+    .splash{
+      position:fixed; inset:0;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(900px 420px at 50% 20%, rgba(255,216,77,.55), transparent 65%),
+        radial-gradient(900px 460px at 50% 80%, rgba(255,122,24,.35), transparent 65%),
+        rgba(247,241,227,.86);
+      z-index:100;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .splash.hide{
+      opacity:0;
+      transform: scale(1.02);
+      pointer-events:none;
+    }
+    .splash-card{
+      width:min(680px, 92vw);
+      border-radius: 28px;
+      border:1px solid rgba(18,11,6,.12);
+      background: rgba(255,255,255,.70);
+      box-shadow: 0 28px 90px rgba(0,0,0,.25);
+      padding:18px;
+      text-align:center;
+    }
+    .splash-card img{
+      width:min(360px, 70vw);
+      height:auto;
+      display:block;
+      margin: 4px auto 10px;
+      filter: drop-shadow(0 18px 40px rgba(255,122,24,.25));
+    }
+    .splash-card h3{
+      margin:6px 0 6px;
+      color: var(--dark);
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .splash-card p{
+      margin:0 0 12px;
+      color: rgba(28,19,10,.75);
+      line-height:1.55;
+      font-weight:800;
+      font-size:13.2px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      header.hero{grid-template-columns:1fr; padding-top:26px}
+      .nav-links{display:none}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .gallery .left{grid-template-columns:1fr; grid-auto-rows: 240px}
+      .kbox{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="top">
+
+    <!-- Splash with pollo.gif centered -->
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash-card">
+        <img src="pollo.gif" alt="Pollo animado Avícola Nascar">
+        <h3>Avícola Nascar</h3>
+        <p>Pollo • Huevos • Congelados • Precio directo • Retiro en local</p>
+        <button class="btn btn-primary" id="enterBtn" type="button">Entrar</button>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <div class="brand">
+          <img src="logo.png" alt="Avícola Nascar">
+          <div>
+            <div style="font-size:15px; line-height:1;">Avícola Nascar</div>
+            <small>Venta en local • Mayorista y minorista</small>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#historia">Historia</a>
+          <a href="#productos">Nuestros productos</a>
+          <a href="#mayorista">Venta Mayorista</a>
+          <a href="#minorista">Venta Minorista</a>
+          <a id="waTop" href="#whatsapp">WhatsApp</a>
+          <button class="btn btn-primary" id="openBudget" type="button">PRESUPUESTO</button>
+        </div>
+
+
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> La meta: +15% mensual en ventas <b>en local</b> (menos reparto, más retiro)</div>
+        <h1>Pollo fresco y congelados con <span class="grad">precio directo</span> y retiro en local</h1>
+        <p class="lead">
+          Somos Avícola Nascar. Optimizamos la experiencia para que compres rápido: consultás por WhatsApp, recibís la info completa,
+          te confirmamos stock y <b>retirás en el local</b>. Menos costo de reparto, más eficiencia y mejores precios.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#whatsapp" id="ctaWhatsApp">Pedir lista por WhatsApp</a>
+          <a class="btn" href="#productos">Ver productos</a>
+          <button class="btn" type="button" id="openBudget3">Ver plan de crecimiento</button>
+        </div>
+
+        <div class="pillrow">
+          <span class="pill">✅ Retiro en local</span>
+          <span class="pill">✅ Mayorista / Minorista</span>
+          <span class="pill">✅ Stock real</span>
+          <span class="pill">✅ Atención por WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Galería de impacto">
+        <div class="mosaic">
+          <div class="big">
+            <img src="pollos.jpg" alt="Pollos - Avícola Nascar">
+          </div>
+          <div class="small">
+            <div class="tile">
+              <img src="pechugas.jpg" alt="Pechugas">
+              <div class="label">Pechugas</div>
+            </div>
+            <div class="tile">
+              <img src="pata.jpg" alt="Pata muslo">
+              <div class="label">Pata muslo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HISTORIA -->
+    <section id="historia">
+      <div class="section-title">
+        <div>
+          <h2>Historia</h2>
+          <p>Un negocio real se construye con constancia: stock, calidad, atención y confianza. Eso es lo que buscamos transmitir en cada punto de contacto.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="icon">🏭</div>
+          <h3>Operación y seriedad</h3>
+          <p>
+            Avícola Nascar nace con una visión clara: abastecer con eficiencia. La web y las redes tienen que reflejar eso:
+            orden, confianza, respuesta rápida y una forma simple de comprar.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Nuevo enfoque: ventas en local</h3>
+          <p>
+            Reducimos costos de reparto y empujamos a que el cliente llegue al punto de expendio. Esto permite mejorar precios,
+            controlar la experiencia y escalar volumen con menor fricción operativa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+      <div class="section-title">
+        <div>
+          <h2>Nuestros productos</h2>
+          <p>Catálogo visual de alto impacto. Podés pedir la lista completa por WhatsApp y retirar en el local.</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="left">
+          <div class="imgcard">
+            <img src="pechuga.jpg" alt="Pechuga">
+            <div class="cap">Pechuga</div>
+          </div>
+          <div class="imgcard">
+            <img src="pechugas.jpg" alt="Pechugas">
+            <div class="cap">Pechugas</div>
+          </div>
+          <div class="imgcard">
+            <img src="pata.jpg" alt="Pata muslo">
+            <div class="cap">Pata / Muslo</div>
+          </div>
+          <div class="imgcard">
+            <img src="pollito.png" alt="Pollito">
+            <div class="cap">Variedad & stock</div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="imgcard">
+            <img src="pollos.jpg" alt="Pollos">
+            <div class="cap">Pollo fresco</div>
+          </div>
+          <div class="imgcard">
+            <img src="pechugas.jpg" alt="Congelados">
+            <div class="cap">Congelados y más</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAYORISTA / MINORISTA -->
+    <section id="mayorista">
+      <div class="section-title">
+        <div>
+          <h2>Venta Mayorista</h2>
+          <p>Para carnicerías, restaurantes y comercios. Atención rápida por WhatsApp + confirmación + retiro en local.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">📦</div>
+          <h3>Lista mayorista</h3>
+          <p>Te enviamos lista actualizada + condiciones + horarios. Menos vueltas, más velocidad de compra.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⏱️</div>
+          <h3>Preparación de pedido</h3>
+          <p>Se coordina por WhatsApp para que pases y retires sin demoras. Flujo simple y operativo.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📍</div>
+          <h3>Retiro en local</h3>
+          <p>El sistema está pensado para reducir reparto: más control, menos costos y mejor precio final.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="minorista">
+      <div class="section-title">
+        <div>
+          <h2>Venta Minorista</h2>
+          <p>Promociones para público general. Consultás por WhatsApp y venís a retirar al local.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">🔥</div>
+          <h3>Ofertas semanales</h3>
+          <p>Publicamos promos con urgencia real y stock: “vigente hasta agotar”.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Consulta rápida</h3>
+          <p>Te damos precio, presentación, stock y cómo retirar. Sin fricción.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✅</div>
+          <h3>Retirás y listo</h3>
+          <p>Minimizamos reparto para sostener precios competitivos. Comprá y pasá por el local.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP -->
+    <section id="whatsapp">
+      <div class="section-title">
+        <div>
+          <h2>WhatsApp</h2>
+          <p>Embudo directo: anuncio → WhatsApp → CRM → cierre → retiro en local.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="icon">📲</div>
+          <h3>Pedí la lista por WhatsApp</h3>
+          <p>Te respondemos con un flujo claro: lista, condiciones, stock y cómo retirar en el local.</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <button class="btn" type="button" id="openBudget4">Ver PRESUPUESTO</button>
+          </div>
+
+          <p style="margin-top:12px; font-size:12.8px; font-weight:800; color:rgba(28,19,10,.72);">
+            Tip: Acá vamos a poner el numero real de Wathsapp.
+          </p>
+        </div>
+
+        <div class="card highlight">
+          <div class="icon">🧠</div>
+          <h3>Objetivo de crecimiento</h3>
+          <p>
+            La proyección es <b>+15% mensual</b>, pero moviendo el volumen hacia
+            ventas por <b>retira en local</b> (menos costo logístico, mayor margen).
+          </p>
+          <div class="money">
+            <span class="chip">📈 +15% mensual</span>
+            <span class="chip">📍 Ventas en local</span>
+            <span class="chip">💬 WhatsApp/CRM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+   <footer>
+  <div class="inner">
+    <div class="footer-left">
+      <img class="footer-logo" src="logo.png" alt="Avícola Nascar">
+      <span>© <span id="year"></span> Avícola Nascar — Venta en local • Mayorista y Minorista</span>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#productos">Productos</a>
+      <a href="#whatsapp">WhatsApp</a>
+      <button class="btn btn-primary" type="button" id="openBudget5">PRESUPUESTO</button>
+    </div>
+  </div>
+</footer>
+
+
+    <!-- MODAL: PRESUPUESTO -->
+    <div class="modal" id="budgetModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="Presupuesto y plan de acción">
+        <div class="modal-top">
+          <div>
+            <h2>PRESUPUESTO — Plan de acción (90 días) para crecer ventas en local</h2>
+            <div style="color:rgba(28,19,10,.78); font-weight:800; margin-top:6px; line-height:1.5;">
+              Enfoque: <b>audiencia + anuncios persuasivos</b> → <b>WhatsApp/CRM</b> → cierre → <b>retiro en local</b>.
+              Reducimos reparto (alto costo) y elevamos eficiencia.
+            </div>
+          </div>
+          <button class="close" id="closeBudget" type="button">Cerrar ✕</button>
+        </div>
+
+        <div class="kbox">
+          <div class="box highlight">
+            <h4>Objetivo de negocio</h4>
+            <p>
+              Mantener operación, reducir costos de reparto y aumentar ventas en mostrador con una proyección de
+              <b>+15% mensual</b> mediante un sistema digital de conversión (embudo + CRM WhatsApp + contenido + anuncios).
+            </p>
+            <div class="money">
+              <span class="chip">📍 Retiro en local</span>
+              <span class="chip">🎯 Conversión medible</span>
+              <span class="chip">🧾 CRM / Base de datos</span>
+            </div>
+          </div>
+
+          <div class="box">
+            <h4>Qué cambia (decisión estratégica)</h4>
+            <ul>
+              <li>De “repartir más” a “vender más en local”.</li>
+              <li>De “posteos sueltos” a “sistema de conversión”.</li>
+              <li>De “WhatsApp sin orden” a “CRM + listas + seguimiento”.</li>
+              <li>De “audiencia fría” a “promos segmentadas por intención”.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Embudo de ventas (arquitectura)</h4>
+            <ul>
+              <li><b>Anuncios persuasivos</b> (Meta/TikTok): ofertas + urgencia + retiro en local.</li>
+              <li><b>Click-to-WhatsApp</b> con mensajes prearmados (ej: “Quiero lista minorista”).</li>
+              <li><b>CRM WhatsApp</b>: menú, respuestas rápidas, etiquetas y seguimiento.</li>
+              <li><b>Cierre</b>: confirmación de stock + horario de retiro + dirección.</li>
+              <li><b>Recompra</b>: lista de difusión y campañas semanales (promos / reactivación).</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Base de datos (activo del negocio)</h4>
+            <ul>
+              <li>Segmentación: <b>Mayorista</b> / <b>Minorista</b>.</li>
+              <li>Datos: nombre, teléfono, zona, frecuencia, ticket, última compra.</li>
+              <li>Listas: “Activos”, “Inactivos”, “Nuevos”, “Clientes top”.</li>
+              <li>Campañas: promo semanal + reactivación + combos por temporada.</li>
+              <li>En crisis (p. ej. restricciones): canal digital aceitado para vender igual.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Mes 1 — Fundaciones (Orden + Conversión)</h4>
+            <ul>
+              <li>Optimización completa de presencia (Facebook/IG): bio, destacadas, estética, CTAs.</li>
+              <li>Desarrollo de esta web de alto impacto + CTAs a WhatsApp.</li>
+              <li>Implementación del embudo WhatsApp: menú, scripts, respuestas, etiquetas.</li>
+              <li>Diseño de base de datos/CRM (Sheets/Notion) + proceso de carga.</li>
+              <li>Producción de creatividades (posts/reels) orientadas a: “vení al local”.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Mes 2 — Tracción (Contenido + Ads)</h4>
+            <ul>
+              <li>Campañas Meta Ads: Click-to-WhatsApp (radio local + intereses).</li>
+              <li>Creatividades de alto impacto: hooks, ofertas, prueba social, “stock real”.</li>
+              <li>Optimización semanal por métricas: costo por conversación, tasa de respuesta, cierres.</li>
+              <li>Implementación de “Promo semanal” + “Combo por temporada” (retira en local).</li>
+              <li>Control operativo: horarios de retiro, confirmaciones, mensajes estándar.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Mes 3 — Escala (Sistema + Recompra)</h4>
+            <ul>
+              <li>Escalado de campañas ganadoras + remarketing.</li>
+              <li>Secuencias de re-compra: “volvé a comprar” (7/14/21 días según cliente).</li>
+              <li>Segmentación fuerte por intención: mayorista vs minorista.</li>
+              <li>Plan de continuidad (mantenimiento mensual) para sostener el +15%.</li>
+              <li>Reporte final con aprendizajes + próximos pasos.</li>
+            </ul>
+          </div>
+
+          <div class="box highlight">
+            <h4>Honorarios (3 meses)</h4>
+            <p><b>AR$ 3.000.000</b> (tres millones) — <b>AR$ 1.000.000 por mes</b>.</p>
+            <ul>
+              <li>Se inicia con el <b>primer depósito</b> para habilitar dominio/hosting/herramientas necesarias.</li>
+              <li><b>No incluye:</b> costos de plataformas para anunciar (Meta/TikTok).</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h4>Indicadores que vamos a medir</h4>
+            <ul>
+              <li>Conversaciones calificadas (WhatsApp) por día/semana.</li>
+              <li>Costo por conversación (Ads).</li>
+              <li>Tiempo de respuesta (ideal &lt; 5 min en horario).</li>
+              <li>Tasa de cierre (retiro confirmado).</li>
+              <li>Recompra (clientes que vuelven) y reactivación (inactivos).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" type="button" id="closeBudget2">Cerrar</button>
+          <a class="btn btn-primary" id="waBudget" href="#" target="_blank" rel="noopener">Pedir propuesta por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =======================
+    // CONFIG: WhatsApp number
+    // =======================
+    // Cambiá por el número real de Avícola Nascar en formato internacional sin + ni espacios.
+    // Ejemplo Buenos Aires: 54911XXXXXXXXX
+    const WHATSAPP_NUMBER = "5491138974691"; // basado en el número que se ve en tus capturas (ajustalo si cambia)
+
+    function waLink(message){
+      const base = "https://wa.me/" + WHATSAPP_NUMBER;
+      return base + "?text=" + encodeURIComponent(message);
+    }
+
+    // Set year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Splash behavior
+    const splash = document.getElementById("splash");
+    const enterBtn = document.getElementById("enterBtn");
+
+    // Auto hide after 2.6s, or enter button
+    const hideSplash = () => splash.classList.add("hide");
+    enterBtn.addEventListener("click", hideSplash);
+    setTimeout(hideSplash, 2600);
+
+    // WhatsApp CTAs
+    const msgList = "Hola Avícola Nascar. Quiero la lista de precios y cómo retirar por el local. Soy: ";
+    document.getElementById("waBtn").href = waLink(msgList);
+    document.getElementById("ctaWhatsApp").href = waLink(msgList);
+    document.getElementById("waBudget").href = waLink("Hola. Vi el PRESUPUESTO del plan de crecimiento (ventas en local) y quiero avanzar. Soy: ");
+
+    // Modal controls
+    const modal = document.getElementById("budgetModal");
+    const openers = ["openBudget","openBudget2","openBudget3","openBudget4","openBudget5"]
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const openModal = () => { modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); };
+    const closeModal = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); };
+
+    openers.forEach(btn => btn.addEventListener("click", openModal));
+    document.getElementById("closeBudget").addEventListener("click", closeModal);
+    document.getElementById("closeBudget2").addEventListener("click", closeModal);
+
+    // Close modal on background click
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+
+    // ESC key close
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  </script>
+</body>
+</html>
